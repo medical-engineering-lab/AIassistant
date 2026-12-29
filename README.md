@@ -20,7 +20,7 @@
 ```bash
 cd question-bank/backend
 pip install -r requirements.txt
-python scripts/import_xlsx.py     # 导入 data/import 下已有的 3 门课程题库（首次）
+python scripts/import_xlsx.py     # 可选：批量导入 backend/data/import 下的题库 Excel
 python run.py                     # http://127.0.0.1:8000
 ```
 
@@ -56,13 +56,15 @@ question-bank/
 │  │  ├─ db.py                 # 连接、建表、事务
 │  │  ├─ auth.py               # 口令散列 + JWT + 登录依赖
 │  │  ├─ importer.py           # Excel 解析与入库
-│  │  ├─ seed.py               # 首次启动的演示数据
+│  │  ├─ seed.py               # 首次启动初始化：仅创建管理员账号
 │  │  ├─ schemas.py            # Pydantic 模型
 │  │  ├─ services/llm.py       # AI 出题（OpenAI 兼容，无 Key 时演示生成）
-│  │  └─ routers/              # auth / courses / knowledge / questions / generate / exam / stats / import
+│  │  └─ routers/              # auth / courses / knowledge / questions / generate / exam / stats /
+│  │                           # import / schedule / syllabus / teaching_plan / ai / admin / fs
 │  └─ scripts/
 │     ├─ import_xlsx.py        # 命令行批量导入
-│     └─ smoke_test.py         # 端到端冒烟测试（29 项）
+│     ├─ set_admin_account.py  # 修改管理员账号 / 密码
+│     └─ fix_orphan_plans.py   # 修复课表重建后的教案归属
 └─ frontend/
    ├─ src/pages/               # 登录、数据看板、课程与知识点、题库管理、题库导入、AI出题、组卷、统计、导出
    └─ dist/                    # 构建产物（由后端托管）
@@ -115,9 +117,8 @@ question-bank/
 
 ## 测试
 
-```bash
-# 服务启动后执行（覆盖鉴权、增删改查、筛选、导入、统计、组卷、AI 出题，共 29 项）
-python backend/scripts/smoke_test.py
-```
+接口可用 `GET /api/health` 做存活检查；浏览器访问 <http://127.0.0.1:8000/api/docs> 可查看并在线调用全部接口。
 
-最近一次结果：**29 项全部通过**；并用本机 Chrome（CDP）对登录页、数据看板、题库管理、题库导入、课程与知识点、数据统计及移动端视口做了真实渲染验证（截图见 `docs/screenshots`）。
+自测建议：启动服务后依次验证「登录 → 新建课程/章节/知识点 → 导入题库 Excel → 数据看板统计 → 智能组卷 → 导出」，覆盖主要链路。
+
+> 开发期的自动化测试与界面验证脚本仅用于内部回归，未随本仓库发布。
