@@ -1,0 +1,134 @@
+* {
+  box-sizing: border-box;
+}
+html,
+body,
+#root {
+  height: 100%;
+  margin: 0;
+  padding: 0;
+}
+body {
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif;
+  background: #f5f6fa;
+}
+.login-wrap {
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(135deg, #4f46e5 0%, #7c3aed 100%);
+}
+.qb-card {
+  border-radius: 14px;
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.12);
+}
+.stat-card {
+  border-radius: 12px;
+}
+
+/* 平板：768~1199，收紧留白、卡片内边距适中、按钮允许换行 */
+@media (min-width: 769px) and (max-width: 1199px) {
+  .qb-content {
+    margin: 16px !important;
+  }
+  .qb-header {
+    padding: 0 16px !important;
+  }
+  .ant-card-body {
+    padding: 16px;
+  }
+}
+
+/* 响应式：小屏下收紧留白、允许表格横向滚动 */
+@media (max-width: 768px) {
+  body {
+    background: #f3f4f8;
+  }
+  .qb-content {
+    margin: 12px !important;
+  }
+  .qb-header {
+    padding: 0 12px !important;
+  }
+  .qb-header .qb-title {
+    font-size: 14px !important;
+  }
+  .qb-toolbar > * {
+    width: 100% !important;
+  }
+  .ant-card {
+    border-radius: 10px;
+  }
+  /* 手机端：教案目录输入框与按钮各占一行 */
+  .qb-dir-space .ant-space-item {
+    width: 100%;
+  }
+}
+.qb-scroll-x {
+  overflow-x: auto;
+}
+.qb-question-text {
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+
+/* ================= 按钮点击后反色（全局） =================
+   点击任意按钮后，该按钮保持「反色」外观，直到点击下一个按钮，
+   方便在按钮密集的界面里看清当前点的是哪一个。
+   规则：空心按钮 ↔ 实心按钮 互相反转，危险/文字按钮同样处理。
+   使用 !important 是因为 antd 的 CSS-in-JS 选择器特异性很高。 */
+.qb-btn-active.ant-btn,
+.qb-btn-active[role='button'] {
+  background: #4f46e5 !important;
+  border-color: #4f46e5 !important;
+  color: #fff !important;
+  box-shadow: 0 2px 8px rgba(79, 70, 229, 0.35);
+}
+.qb-btn-active.ant-btn:hover,
+.qb-btn-active.ant-btn:focus,
+.qb-btn-active[role='button']:hover,
+.qb-btn-active[role='button']:focus {
+  background: #4338ca !important;
+  border-color: #4338ca !important;
+  color: #fff !important;
+}
+
+/* 实心主色按钮 → 反色成空心（白底 + 主色字） */
+.qb-btn-active.ant-btn-primary,
+.qb-btn-active.ant-btn-primary:hover,
+.qb-btn-active.ant-btn-primary:focus {
+  background: #fff !important;
+  border-color: #4f46e5 !important;
+  color: #4f46e5 !important;
+  box-shadow: inset 0 0 0 1px #4f46e5;
+}
+
+/* 危险按钮 → 反色成红字空心 */
+.qb-btn-active.ant-btn-dangerous,
+.qb-btn-active.ant-btn-danger,
+.qb-btn-active.ant-btn-dangerous:hover,
+.qb-btn-active.ant-btn-danger:hover,
+.qb-btn-active.ant-btn-dangerous:focus,
+.qb-btn-active.ant-btn-danger:focus {
+  background: #fff !important;
+  border-color: #ff4d4f !important;
+  color: #ff4d4f !important;
+  box-shadow: inset 0 0 0 1px #ff4d4f;
+}
+
+/* 纯文字 / 链接按钮 → 反色成实心主色底 */
+.qb-btn-active.ant-btn-text,
+.qb-btn-active.ant-btn-link,
+.qb-btn-active.ant-btn-text:hover,
+.qb-btn-active.ant-btn-link:hover {
+  background: #4f46e5 !important;
+  border-color: transparent !important;
+  color: #fff !important;
+}
+
+/* 按下瞬间给一点即时反馈（所有按钮通用，与上面的持久高亮互不冲突） */
+.ant-btn:not(.ant-btn-disabled):not(:disabled):active {
+  filter: brightness(0.9);
+  transform: translateY(1px);
+}

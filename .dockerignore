@@ -1,0 +1,17 @@
+**/node_modules
+**/__pycache__
+**/*.pyc
+**/.git
+**/dist/assets/*.map
+backend/data/app.db.bak-*
+# 数据目录由 compose 卷挂载（含大量教案文件），不必打进镜像
+backend/data/**
+backend/data/_tmp
+backend/scripts/_shots*
+backend/scripts/_shots*/**
+frontend/src
+frontend/node_modules
+frontend/.vite
+*.log
+.env
+deploy/_package

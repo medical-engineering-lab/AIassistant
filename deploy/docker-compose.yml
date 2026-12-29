@@ -1,0 +1,33 @@
+# AI 题库管理系统（个人版）—— 服务器部署
+#
+# 与服务器已有系统互不干扰：独立端口（默认 18080）、独立容器名、独立数据目录、独立镜像。
+# 启动：docker compose -f deploy/docker-compose.yml up -d --build
+# 停止：docker compose -f deploy/docker-compose.yml down
+# 更新：docker compose -f deploy/docker-compose.yml up -d --build（数据不会丢）
+
+services:
+  question-bank:
+    build:
+      context: ..
+      dockerfile: deploy/Dockerfile
+    image: ai-question-bank:2.0
+    container_name: ai-question-bank
+    restart: unless-stopped
+    # 宿主端口可在同级 .env 里用 QB_PORT 修改；容器内固定 8000
+    ports:
+      - "${QB_PORT:-18080}:8000"
+    environment:
+      TZ: Asia/Shanghai
+      # server 模式：禁用本机目录浏览，教案改为上传 ZIP（安全）
+      QB_DEPLOY_MODE: server
+      QB_DATA_DIR: /app/backend/data
+      QB_FRONTEND_DIST: /app/frontend/dist
+      JWT_SECRET: "${JWT_SECRET:-ai-teacher-2026-change-me}"
+      # AI 出题（可选，留空则自动降级为演示生成）
+      LLM_PROVIDER: "${LLM_PROVIDER:-deepseek}"
+      DEEPSEEK_API_KEY: "${DEEPSEEK_API_KEY:-}"
+      DEEPSEEK_BASE_URL: "${DEEPSEEK_BASE_URL:-https://api.deepseek.com/v1}"
+      DEEPSEEK_MODEL: "${DEEPSEEK_MODEL:-deepseek-chat}"
+    volumes:
+      # 数据与教案 PDF 持久化在宿主机，重建容器不丢失
+      - ../backend/data:/app/backend/data
