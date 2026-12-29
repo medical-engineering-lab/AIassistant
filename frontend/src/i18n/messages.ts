@@ -78,7 +78,7 @@ const en: Record<string, string> = {
     'Delete all lesson plans of this course? The plan badges on the calendar will be removed too, and you can import again.',
   '已保存': 'Saved',
   '已添加': 'Added',
-  'AI助教（个人版）': 'AI Teaching Assistant (Personal)',
+  '高校教师工作台': 'University Teacher Workbench',
 
   // ---------- 登录 / 注册 ----------
   '登录': 'Sign in',
@@ -787,7 +787,7 @@ const ru: Record<string, string> = {
     'Удалить все планы занятий этого курса? Метки планов в календаре тоже исчезнут, можно импортировать заново.',
   '已保存': 'Сохранено',
   '已添加': 'Добавлено',
-  'AI助教（个人版）': 'ИИ-ассистент преподавателя (личная версия)',
+  '高校教师工作台': 'Рабочее место преподавателя вуза',
 
   // ---------- 登录 / 注册 ----------
   '登录': 'Вход',

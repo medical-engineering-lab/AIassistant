@@ -15,7 +15,7 @@ from .seed import seed_if_empty
 
 load_dotenv()
 
-app = FastAPI(title="AI题库管理系统（个人版）", version="2.0.0", docs_url="/api/docs", openapi_url="/api/openapi.json")
+app = FastAPI(title="高校教师工作台", version="2.0.0", docs_url="/api/docs", openapi_url="/api/openapi.json")
 
 app.add_middleware(
     CORSMiddleware,

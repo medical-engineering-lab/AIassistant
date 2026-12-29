@@ -83,7 +83,7 @@ export default function Login() {
           level={isMobile ? 4 : 3}
           style={{ textAlign: 'center', marginBottom: 4 }}
         >
-          {t('AI助教（个人版）')}
+          {t('高校教师工作台')}
         </Typography.Title>
         <Typography.Paragraph type="secondary" style={{ textAlign: 'center', marginBottom: 4 }}>
           {t('教学出题 · 题库管理 · 智能组卷')}

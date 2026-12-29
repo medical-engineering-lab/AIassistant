@@ -111,7 +111,7 @@ export default function MainLayout() {
           width={210}
         >
           <div style={{ color: '#fff', textAlign: 'center', padding: '18px 8px', fontWeight: 700, fontSize: 16 }}>
-            {collapsed ? t('题库管理') : t('AI助教（个人版）')}
+            {collapsed ? t('题库管理') : t('高校教师工作台')}
           </div>
           {menu}
         </Sider>
@@ -123,7 +123,7 @@ export default function MainLayout() {
           onClose={() => setDrawer(false)}
           width={220}
           bodyStyle={{ padding: 0 }}
-          title={t('AI助教（个人版）')}
+          title={t('高校教师工作台')}
         >
           {menu}
           <div style={{ padding: 12 }}>
@@ -157,7 +157,7 @@ export default function MainLayout() {
           <span style={{ display: 'flex', alignItems: 'center', gap: 8, minWidth: 0 }}>
             {isMobile && <Button type="text" icon={<MenuOutlined />} onClick={() => setDrawer(true)} />}
             <span className="qb-title" style={{ fontWeight: 600, fontSize: device === 'mobile' ? 14 : device === 'tablet' ? 15 : 16 }}>
-              {t('AI助教（个人版）')}
+              {t('高校教师工作台')}
             </span>
           </span>
           <span style={{ display: 'flex', alignItems: 'center', gap: isMobile ? 8 : 16, minWidth: 0 }}>

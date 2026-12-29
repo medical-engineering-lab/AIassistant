@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# 一键部署 / 更新 AI 题库管理系统（个人版）
+# 一键部署 / 更新 高校教师工作台（个人版）
 # 用法：bash deploy/start.sh
 set -euo pipefail
 

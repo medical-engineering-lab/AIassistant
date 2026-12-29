@@ -1,4 +1,4 @@
-# AI题库管理系统（个人版）
+# 高校教师工作台
 
 面向多门课程的试题库管理平台：课程 / 章节 / 知识点三层结构 + 题库管理 + 数据看板 + Excel 批量导入 + 智能组卷 + AI 出题。
 在原 `ai-question-bank-deploy.zip`（Express + SQLite + React）基础上重构：后端改为 **Python FastAPI + SQLite**，前端沿用并升级 React 18 + Ant Design 5 + ECharts。

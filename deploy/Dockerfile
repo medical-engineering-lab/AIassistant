@@ -1,4 +1,4 @@
-# ---------- AI 题库管理系统（个人版）· 服务器部署镜像 ----------
+# ---------- 高校教师工作台（个人版）· 服务器部署镜像 ----------
 # 构建（在项目根目录 question-bank/ 下执行）：
 #   docker build -f deploy/Dockerfile -t ai-question-bank:2.0 .
 FROM python:3.11-slim
